@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+packages/
+
+# 開發環境機密設定（禁止追蹤）
+appsettings.Development.json
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

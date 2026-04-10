@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const j = require\\('jest-config'\\); const keys = Object.keys\\(j.defaults\\); keys.filter\\(k => k.includes\\('setup'\\) || k.includes\\('Setup'\\)\\).forEach\\(k => console.log\\(k\\)\\)\")",
+      "Bash(node -e \"const j = require\\('jest-resolve'\\); console.log\\(typeof j\\)\")",
+      "Bash(npx jest:*)",
+      "Bash(node -e \"const { JSDOM } = require\\('jsdom'\\); const dom = new JSDOM\\('<form><input type=\\\\\"email\\\\\" value=\\\\\"bad-email\\\\\"></form>'\\); const input = dom.window.document.querySelector\\('input'\\); console.log\\('valid:', input.checkValidity\\(\\), 'msg:', input.validationMessage\\)\")",
+      "Bash(dotnet test:*)"
+    ]
+  }
+}

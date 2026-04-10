@@ -1,50 +1,205 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- 版本變更: 2.2.0 → 2.3.0
+- 變更類型: MINOR — 新增核心原則 VI 與治理規範「定期審視」
+- 修改原則: 無（既有原則 I–V 維持不變）
+- 新增內容:
+  - 核心原則 VI. 環境可驗證性（Environment Verifiability）
+    — 含 5 條子條款：框架版本鎖定、工具鏈啟動步驟顯式化、
+    動態資源必須可發現、啟動與驗證分離、環境差異應當可預期
+  - 治理規範「定期審視」條款
+- 修改章節: 無
+- 移除章節: 無
+- 範本相容性檢查:
+  - .specify/templates/plan-template.md ✅（Constitution Check
+    關卡為動態參照，自動納入新原則驗證）
+  - .specify/templates/spec-template.md ✅（無原則參照，無衝突）
+  - .specify/templates/tasks-template.md ✅（無原則參照，無衝突）
+- 後續待辦: 無
+-->
 
-## Core Principles
+# Claude CLI Test 專案憲法
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原則
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 程式碼品質與可讀性
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- 所有程式碼必須（MUST）優先追求清晰而非巧妙。若存在更簡單
+  的方案能達成相同結果，必須（MUST）選擇簡單方案。
+- 函式與模組必須（MUST）具備單一且明確的職責。
+- 變數、函式與類別名稱必須（MUST）具描述性且能自我說明。
+  縮寫僅在該領域中被普遍理解時方可使用（例如 `url`、`id`）。
+- Magic number 與未說明的字串常量必須（MUST）提取為具名常數。
+- 程式碼重複僅在出現三次以上時才必須（MUST）消除；過早抽象
+  本身即為可讀性的代價。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 測試完整性（不可妥協）
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- 每一段正式程式碼在被視為完成之前，必須（MUST）擁有對應的
+  自動化測試。
+- 測試必須（MUST）涵蓋文件中記載的驗收情境以及關鍵邊界案例。
+- 測試名稱必須（MUST）描述所驗證的行為，而非實作細節。
+- 任何新增或修改邏輯卻未新增或更新測試的 pull request，
+  不得（MUST NOT）被合併。
+- 測試覆蓋率的缺口必須（MUST）記錄為技術債項目，並附上補救
+  時程；若需延後處理，須提供合理說明。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. 使用者體驗一致性
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- 所有面向使用者的 UI 必須（MUST）在以下桌面瀏覽器的最新穩定
+  版本上測試並確認正確呈現：Chrome、Firefox、Edge、Safari。
+- 版面配置、字體排版與互動元素必須（MUST）在上述瀏覽器間表現
+  一致。
+- 互動模式（導覽、表單、回饋）必須（MUST）遵循專案內已建立的
+  慣例；若需偏離，須在規格文件中明確說明理由。
+- 無障礙性（WCAG 2.1 AA）應當（SHOULD）維持；若延後處理，
+  違規項目必須（MUST）記錄在案。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### IV. 效能優先
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- 效能必須（MUST）優先於視覺裝飾。當設計選擇在速度與美觀之間
+  產生取捨時，速度勝出。
+- 動畫與轉場效果不得（MUST NOT）降低使用者感知效能；任何超過
+  300 毫秒或導致畫面更新率低於 60 fps 的動畫，必須（MUST）
+  移除或最佳化。
+- Bundle 大小、初始載入時間與執行期記憶體用量必須（MUST）受到
+  監控；效能退化必須（MUST）在合併前被攔截。
+- 較大的靜態資源（圖片、字型、第三方 script）必須（MUST）採用
+  lazy-load 或延遲載入，除非該資源位於首屏可見區域。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### V. 模組化與關注點分離（Modularity & Separation of Concerns）
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**檔案職責單一**：每個檔案必須（MUST）只負責單一明確的職責。
+禁止（MUST NOT）在同一個檔案中混合不同層級的關注點，例如 UI
+呈現、業務邏輯、資料存取、型別定義應分別位於獨立檔案。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**檔案大小限制**：單一檔案原則上應當（SHOULD）控制在 150 行
+以內，超過 200 行必須（MUST）檢視是否可拆分。此限制不包含
+自動產生的檔案（如 migration、package-lock.json）。
+
+**前端組織原則**：React 或 Next.js 元件必須（MUST）遵循以下
+拆分規則：
+- 頁面檔案（page.tsx）僅負責組合子元件，不包含業務邏輯。
+- UI 元件與邏輯 hook 分離，hook 放在獨立的 `.ts` 檔案。
+- API 呼叫集中於專用的 api 層檔案，不直接寫在元件內。
+- 表單驗證規則抽出為獨立檔案。
+- 型別定義放在專屬的 types 檔案。
+
+**後端組織原則**：.NET 後端必須（MUST）採用功能導向
+（Feature-based）的資料夾結構：
+- 每個功能（如 Auth、Users、Products）擁有獨立的資料夾。
+- 每個 API endpoint 為獨立檔案。
+- DTO、Service、Repository 等不同層級必須（MUST）分開檔案。
+- 禁止（MUST NOT）將所有 endpoint 寫在 Program.cs 中，
+  Program.cs 僅負責應用程式啟動與 middleware 設定。
+
+**範例與反例**：
+- **反例**：單一 `LoginPage.tsx` 包含表單 JSX、狀態管理、
+  API fetch、驗證規則、錯誤處理，總計 400 行。
+- **正例**：`login/` 資料夾下包含 `page.tsx`、
+  `LoginForm.tsx`、`useLogin.ts`、`loginApi.ts`、
+  `loginValidation.ts` 等多個各自專注的小檔案。
+
+**違反處理**：任何違反本原則的 pull request 必須（MUST）在
+程式碼審查中被要求重構。AI 代理在產生程式碼時，必須（MUST）
+主動遵循此原則，即使使用者未明確要求拆分。
+
+### VI. 環境可驗證性（Environment Verifiability）
+
+程式碼在一台電腦上能跑，不代表在另一台電腦上或未來也能跑。
+每個隱含前提都必須顯式化、可驗證。
+
+**框架版本鎖定**：技術選擇必須（MUST）鎖定主版本號（例如
+「.NET 10」、「Next.js 16」），禁止（MUST NOT）僅記載為
+「最新版本」或「latest」。主版本變更視同技術棧變更，應當
+（SHOULD）在計畫文件中明確說明升級理由與影響範圍。
+
+**工具鏈啟動步驟顯式化**：凡是框架或工具鏈要求但不在應用碼
+裡的前置步驟（例如資料庫 schema 同步、型別生成、靜態資源
+編譯、憑證產生等概念層級的動作），必須（MUST）在 tasks.md
+或 quickstart.md 明確列出。禁止（MUST NOT）假設「這是常識
+所以不用寫」。此規則不限定任何特定框架，凡屬此類性質的步驟
+皆適用。
+
+**動態資源必須可發現**：凡是可能在執行時動態變動的資源（例如
+HTTP port、檔案路徑、環境變數、暫存目錄），實作與設定檔必須
+（MUST）能互相對應。禁止（MUST NOT）把動態值寫死在程式碼中
+而不留設定出口。當跨服務需要互相連線時（例如前端打後端
+API），連線設定應當（SHOULD）能透過環境變數或設定檔覆蓋，
+並應當（SHOULD）考量框架預設值在不同環境下可能不同的情境。
+
+**啟動與驗證分離**：長時間執行的程序（例如開發伺服器、背景
+worker、持續監聽的服務）必須（MUST）在啟動後立即與驗證動作
+分離，禁止（MUST NOT）讓自動化腳本或 AI 代理卡在前景等待。
+AI 代理在執行這類指令時，必須（MUST）在看到啟動成功訊號後
+立即停止該程序，或改用背景執行、獨立視窗等方式，以確保後續
+驗證步驟能順利進行。
+
+**環境差異應當可預期**：實作者（包含 AI 代理）碰到框架版本
+行為差異或環境相關的意外行為時，必須（MUST）在修復後更新
+對應的文件（例如 tasks.md、CLAUDE.md 或 plan.md），記錄該
+差異與處理方式，禁止（MUST NOT）默默繞過而不留下足跡。此
+規則的目的是讓同一個坑不會被不同人或不同時間點反覆踩到。
+
+## 瀏覽器與平台標準
+
+- **目標瀏覽器**：Chrome、Firefox、Edge、Safari — 桌面版最近
+  兩個穩定主版本。
+- **響應式設計**：桌面優先；除非功能規格明確要求，行動裝置支援
+  不在預設範圍內。
+- **漸進增強**：核心功能必須（MUST）在不依賴 JavaScript 的情況
+  下可用（如技術上可行）；進階使用者體驗可以（MAY）依賴 JS。
+- **效能預算**：Largest Contentful Paint < 2.5 秒、
+  Cumulative Layout Shift < 0.1、Interaction to Next Paint < 200
+  毫秒（以中階桌面裝置為基準）。
+
+## 開發工作流程
+
+- **簡單優於巧妙**：撰寫或審查程式碼時，優先選擇直觀的做法。
+  一個新進團隊成員能在五分鐘內理解的方案，優於節省十行程式碼
+  的複雜寫法。
+- **審查關卡**：每個 pull request 必須（MUST）在 CI 中通過
+  linting、格式檢查與完整測試套件後，方可進入人工審查。
+- **增量交付**：功能必須（MUST）拆分為可獨立測試的使用者故事，
+  並依優先順序交付。
+- **禁止死碼**：未使用的 import、被註解掉的程式碼區塊與不可達
+  的分支，必須（MUST）在合併前移除。
+
+## 技術棧偏好（Technology Stack Preference）
+
+本專案預設採用以下技術棧。在 `/speckit-plan` 階段應當（SHOULD）
+優先考慮此選擇；若偏離此預設，應當（SHOULD）在計畫文件中說明
+理由。
+
+- **後端**：使用 .NET 10 搭配 C# 程式語言，採用 Minimal API
+  架構。
+- **ORM**：使用 Entity Framework Core，採用 Code First 方法，
+  透過 Migration 管理資料庫結構變更。
+- **資料庫**：PostgreSQL。
+- **前端**：使用 Next.js 框架，採用 App Router 架構。
+- **部署架構**：前後端採分離部署。後端提供 REST API 作為獨立
+  服務；前端為獨立的 Next.js 應用程式。
+
+## 治理規範
+
+- 本憲法是本專案開發標準的最高權威。所有 pull request、程式碼
+  審查與架構決策必須（MUST）遵守。
+- **修訂程序**：任何團隊成員均可透過對本檔案提出 pull request
+  來提議修訂。修訂須經審查與核准後方可合併。每次修訂必須
+  （MUST）包含 Sync Impact Report（見本檔案頂部）並更新版本號。
+- **版本規則**：移除或重新定義原則為 MAJOR；新增原則或大幅擴充
+  內容為 MINOR；措辭修正與澄清為 PATCH。
+- **合規審查**：在每份計畫的 Constitution Check 關卡中，所有
+  有效原則必須（MUST）被逐一驗證。不合規之處必須（MUST）在
+  Complexity Tracking 表格中說明理由。
+- **語言政策**：所有後續產出的規格文件、計畫文件、任務文件與
+  程式碼註解，均必須（MUST）以繁體中文撰寫。技術名詞（如
+  API、HTTP、CI/CD、bundle、lazy-load 等）可保留英文原文。
+- **定期審視**：本憲法的「核心原則」區段應當（SHOULD）在每次
+  MAJOR 技術棧變更或每 12 個月時重新審視一次，確認原則仍符合
+  當代工程實踐與團隊需求。「技術棧偏好」區段則允許隨專案需要
+  機動調整，不受此週期限制。審視結果（包含「維持不變」的決定）
+  應當（SHOULD）在 CHANGELOG 或下一次的 Sync Impact Report
+  中註記。
+
+**版本**: 2.3.0 | **批准日期**: 2026-04-08 | **最後修訂**: 2026-04-10
