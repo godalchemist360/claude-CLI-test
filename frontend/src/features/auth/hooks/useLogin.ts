@@ -32,9 +32,9 @@ export function useLogin(): UseLoginReturn {
     } catch (err) {
       if (err instanceof ApiRequestError) {
         const body = err.body as { message?: string } | undefined;
-        setError(body?.message ?? "登入失敗，請稍後再試");
+        setError(body?.message ?? "登入驗證未通過，請確認您的帳號資訊後重試");
       } else {
-        setError("登入失敗，請稍後再試");
+        setError("登入驗證未通過，請確認您的帳號資訊後重試");
       }
     } finally {
       setIsLoading(false);

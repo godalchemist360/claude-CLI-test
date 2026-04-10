@@ -21,10 +21,10 @@
 
 **Purpose**: 建立設計系統的目錄結構與 CSS 變數基礎
 
-- [ ] T001 建立共用元件目錄 `frontend/src/shared/components/`
-- [ ] T002 建立共用樣式目錄 `frontend/src/shared/styles/`
-- [ ] T003 建立設計系統 token 定義檔 `frontend/src/shared/styles/tokens.css`，定義所有 CSS 變數（色彩系統：主色 #1e3a5f、輔助色 #c9a84c、語意色、中性色階 50~900；字型階層：heading-xl/lg/md、body/body-sm/caption；間距系統：4/8/12/16/24/32/48/64px；陰影層級：sm/md/lg）
-- [ ] T004 更新 `frontend/app/globals.css`，移除現有 dark mode 設定，import tokens.css，設定全域基礎樣式（body 字型、背景色、前景色使用設計系統變數）
+- [x] T001 建立共用元件目錄 `frontend/src/shared/components/`
+- [x] T002 建立共用樣式目錄 `frontend/src/shared/styles/`
+- [x] T003 建立設計系統 token 定義檔 `frontend/src/shared/styles/tokens.css`，定義所有 CSS 變數（色彩系統：主色 #1e3a5f、輔助色 #c9a84c、語意色、中性色階 50~900；字型階層：heading-xl/lg/md、body/body-sm/caption；間距系統：4/8/12/16/24/32/48/64px；陰影層級：sm/md/lg）
+- [x] T004 更新 `frontend/app/globals.css`，移除現有 dark mode 設定，import tokens.css，設定全域基礎樣式（body 字型、背景色、前景色使用設計系統變數）
 
 ---
 
@@ -35,11 +35,11 @@
 
 **⚠️ CRITICAL**: Phase 3 以後的任務必須在此階段完成後才能開始。
 
-- [ ] T005 [US2] 更新 `frontend/app/layout.tsx`：將 Geist/Geist_Mono 字型替換為 Noto Sans TC + Inter（使用 next/font/google），更新 metadata title 為「富盛金融 Prospera Finance」，更新 description 為「值得信賴的數位金融服務」
-- [ ] T006 [P] [US2] 建立頁首元件 `frontend/src/shared/components/Header.tsx`，支援兩種模式：極簡模式（僅品牌名稱「富盛金融 Prospera Finance」）與完整模式（品牌名稱 + 登出按鈕），透過 props 切換
-- [ ] T007 [P] [US2] 建立頁首樣式 `frontend/src/shared/components/Header.module.css`，使用設計系統 token
-- [ ] T008 [P] [US2] 建立頁尾元件 `frontend/src/shared/components/Footer.tsx`，包含版權聲明「© 2026 富盛金融 Prospera Finance」
-- [ ] T009 [P] [US2] 建立頁尾樣式 `frontend/src/shared/components/Footer.module.css`，使用設計系統 token
+- [x] T005 [US2] 更新 `frontend/app/layout.tsx`：將 Geist/Geist_Mono 字型替換為 Noto Sans TC + Inter（使用 next/font/google），更新 metadata title 為「富盛金融 Prospera Finance」，更新 description 為「值得信賴的數位金融服務」
+- [x] T006 [P] [US2] 建立頁首元件 `frontend/src/shared/components/Header.tsx`，支援兩種模式：極簡模式（僅品牌名稱「富盛金融 Prospera Finance」）與完整模式（品牌名稱 + 登出按鈕），透過 props 切換
+- [x] T007 [P] [US2] 建立頁首樣式 `frontend/src/shared/components/Header.module.css`，使用設計系統 token
+- [x] T008 [P] [US2] 建立頁尾元件 `frontend/src/shared/components/Footer.tsx`，包含版權聲明「© 2026 富盛金融 Prospera Finance」
+- [x] T009 [P] [US2] 建立頁尾樣式 `frontend/src/shared/components/Footer.module.css`，使用設計系統 token
 
 **Checkpoint**: 設計系統 token 已定義、字型已載入、Header/Footer 元件已就緒。後續頁面改造可開始。
 
@@ -55,20 +55,20 @@
 
 ### 新增元件
 
-- [ ] T010 [P] [US1] 建立品牌視覺區元件 `frontend/src/shared/components/BrandPanel.tsx`，包含品牌標誌占位符（純 CSS 圖形）、品牌名稱「富盛金融 Prospera Finance」、品牌標語「值得信賴的數位金融服務」，深藍漸層背景
-- [ ] T011 [P] [US1] 建立品牌視覺區樣式 `frontend/src/shared/components/BrandPanel.module.css`
-- [ ] T012 [P] [US1] 建立安全信任標記元件 `frontend/src/shared/components/SecurityBadge.tsx`，包含 CSS 盾牌圖示 + 文字「您的連線受到加密保護」
-- [ ] T013 [P] [US1] 建立安全信任標記樣式 `frontend/src/shared/components/SecurityBadge.module.css`
+- [x] T010 [P] [US1] 建立品牌視覺區元件 `frontend/src/shared/components/BrandPanel.tsx`，包含品牌標誌占位符（純 CSS 圖形）、品牌名稱「富盛金融 Prospera Finance」、品牌標語「值得信賴的數位金融服務」，深藍漸層背景
+- [x] T011 [P] [US1] 建立品牌視覺區樣式 `frontend/src/shared/components/BrandPanel.module.css`
+- [x] T012 [P] [US1] 建立安全信任標記元件 `frontend/src/shared/components/SecurityBadge.tsx`，包含 CSS 盾牌圖示 + 文字「您的連線受到加密保護」
+- [x] T013 [P] [US1] 建立安全信任標記樣式 `frontend/src/shared/components/SecurityBadge.module.css`
 
 ### 登入表單改造
 
-- [ ] T014 [US1] 建立登入表單樣式 `frontend/src/features/auth/components/LoginForm.module.css`，包含表單容器、輸入框（含 focus 偽類）、按鈕（含 hover/active 偽類）、錯誤訊息樣式，全部使用設計系統 token
-- [ ] T015 [US1] 改造 `frontend/src/features/auth/components/LoginForm.tsx`：移除所有 inline styles 常數，改用 CSS Modules import；更新按鈕文字為「安全登入」、載入中文字為「驗證中，請稍候...」；更新欄位標籤為「電子郵件地址」與「帳戶密碼」；在表單底部加入 SecurityBadge 元件
+- [x] T014 [US1] 建立登入表單樣式 `frontend/src/features/auth/components/LoginForm.module.css`，包含表單容器、輸入框（含 focus 偽類）、按鈕（含 hover/active 偽類）、錯誤訊息樣式，全部使用設計系統 token
+- [x] T015 [US1] 改造 `frontend/src/features/auth/components/LoginForm.tsx`：移除所有 inline styles 常數，改用 CSS Modules import；更新按鈕文字為「安全登入」、載入中文字為「驗證中，請稍候...」；更新欄位標籤為「電子郵件地址」與「帳戶密碼」；在表單底部加入 SecurityBadge 元件
 
 ### 登入頁面改造
 
-- [ ] T016 [US1] 建立登入頁樣式 `frontend/app/login/page.module.css`，包含左右分割佈局（左 45% / 右 55%）、右側表單區置中、頁面標題「帳戶登入」樣式
-- [ ] T017 [US1] 改造 `frontend/app/login/page.tsx`：移除所有 inline styles；改為左右分割佈局（左側 BrandPanel + 右側登入表單區）；加入極簡模式 Header 與 Footer；更新標題為「帳戶登入」；更新載入中文字為「系統載入中，請稍候...」
+- [x] T016 [US1] 建立登入頁樣式 `frontend/app/login/page.module.css`，包含左右分割佈局（左 45% / 右 55%）、右側表單區置中、頁面標題「帳戶登入」樣式
+- [x] T017 [US1] 改造 `frontend/app/login/page.tsx`：移除所有 inline styles；改為左右分割佈局（左側 BrandPanel + 右側登入表單區）；加入極簡模式 Header 與 Footer；更新標題為「帳戶登入」；更新載入中文字為「系統載入中，請稍候...」
 
 **Checkpoint**: 登入頁視覺改造完成，應呈現金融機構等級的專業登入頁面。
 
@@ -81,10 +81,10 @@
 **Independent Test**: 登入後訪問 /profile，確認視覺風格（配色、字型、
 間距）與登入頁一致，包含完整頁首（品牌名稱 + 登出按鈕）與共用頁尾。
 
-- [ ] T018 [P] [US3] 建立個人資料卡樣式 `frontend/src/features/auth/components/ProfileCard.module.css`，包含卡片容器（陰影、圓角）、欄位標籤與值的排版、分隔線，全部使用設計系統 token
-- [ ] T019 [US3] 改造 `frontend/src/features/auth/components/ProfileCard.tsx`：移除所有 inline styles 常數，改用 CSS Modules import；更新標籤文字為「電子郵件地址」與「帳戶建立日期」；更新載入中文字為「系統載入中，請稍候...」
-- [ ] T020 [P] [US3] 建立個人資料頁樣式 `frontend/app/profile/page.module.css`，使用設計系統 token
-- [ ] T021 [US3] 改造 `frontend/app/profile/page.tsx`：移除所有 inline styles；加入完整模式 Header（含登出按鈕）與 Footer；更新標題為「帳戶資訊」
+- [x] T018 [P] [US3] 建立個人資料卡樣式 `frontend/src/features/auth/components/ProfileCard.module.css`，包含卡片容器（陰影、圓角）、欄位標籤與值的排版、分隔線，全部使用設計系統 token
+- [x] T019 [US3] 改造 `frontend/src/features/auth/components/ProfileCard.tsx`：移除所有 inline styles 常數，改用 CSS Modules import；更新標籤文字為「電子郵件地址」與「帳戶建立日期」；更新載入中文字為「系統載入中，請稍候...」
+- [x] T020 [P] [US3] 建立個人資料頁樣式 `frontend/app/profile/page.module.css`，使用設計系統 token
+- [x] T021 [US3] 改造 `frontend/app/profile/page.tsx`：移除所有 inline styles；加入完整模式 Header（含登出按鈕）與 Footer；更新標題為「帳戶資訊」
 
 **Checkpoint**: 個人資料頁視覺改造完成，風格與登入頁一致。
 
@@ -97,8 +97,8 @@
 **Independent Test**: 在登入頁觸發各種錯誤情境，確認所有訊息語調
 專業且清楚。
 
-- [ ] T022 [US4] 更新 `frontend/src/features/auth/validation/loginValidation.ts` 錯誤訊息：「請輸入電子郵件」→「請輸入您的電子郵件地址」、「電子郵件格式錯誤」→「請輸入有效的電子郵件地址」、「請輸入密碼」→「請輸入您的帳戶密碼」
-- [ ] T023 [US4] 更新 `frontend/src/features/auth/hooks/useLogin.ts` 錯誤訊息：「登入失敗，請稍後再試」→「登入驗證未通過，請確認您的帳號資訊後重試」
+- [x] T022 [US4] 更新 `frontend/src/features/auth/validation/loginValidation.ts` 錯誤訊息：「請輸入電子郵件」→「請輸入您的電子郵件地址」、「電子郵件格式錯誤」→「請輸入有效的電子郵件地址」、「請輸入密碼」→「請輸入您的帳戶密碼」
+- [x] T023 [US4] 更新 `frontend/src/features/auth/hooks/useLogin.ts` 錯誤訊息：「登入失敗，請稍後再試」→「登入驗證未通過，請確認您的帳號資訊後重試」
 
 **Checkpoint**: 所有文案已更新為金融業語調。
 
@@ -108,10 +108,10 @@
 
 **Purpose**: 驗證跨瀏覽器一致性與既有功能完整性。
 
-- [ ] T024 [US6] 執行既有前端 Jest 測試（`cd frontend && npm test`），確認所有測試通過，功能未受改造影響
+- [x] T024 [US6] 執行既有前端 Jest 測試（`cd frontend && npm test`），確認所有測試通過，功能未受改造影響
 - [ ] T025 [US5] 跨瀏覽器視覺驗證：在 Chrome、Firefox、Edge、Safari 開啟 /login 與 /profile，確認配色、字型、版面呈現一致
 - [ ] T026 執行 quickstart.md 中的 5 個驗證情境，確認所有情境通過
-- [ ] T027 程式碼清理：確認所有新增檔案不超過 150 行、無未使用的 import、無殘留 inline styles
+- [x] T027 程式碼清理：確認所有新增檔案不超過 150 行、無未使用的 import、無殘留 inline styles
 
 ---
 

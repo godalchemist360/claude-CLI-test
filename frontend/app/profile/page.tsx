@@ -1,27 +1,20 @@
 "use client";
 
 import ProfileCard from "@/src/features/auth/components/ProfileCard";
+import Header from "@/src/shared/components/Header";
+import Footer from "@/src/shared/components/Footer";
+import styles from "./page.module.css";
 
-/** 個人資料頁面：組合 ProfileCard 元件 */
+/** 個人資料頁面：完整頁首（含登出）+ 帳戶資訊卡片 + 共用頁尾 */
 export default function ProfilePage() {
   return (
-    <div style={containerStyle}>
-      <h1 style={titleStyle}>個人資料</h1>
-      <ProfileCard />
+    <div className={styles.page}>
+      <Header variant="full" />
+      <main className={styles.main}>
+        <h1 className={styles.title}>帳戶資訊</h1>
+        <ProfileCard />
+      </main>
+      <Footer />
     </div>
   );
 }
-
-const containerStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "100vh",
-  padding: "20px",
-};
-
-const titleStyle: React.CSSProperties = {
-  fontSize: "24px",
-  marginBottom: "24px",
-};

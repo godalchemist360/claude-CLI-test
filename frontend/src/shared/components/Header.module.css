@@ -1,0 +1,37 @@
+/* 頁首樣式 — 富盛金融 Prospera Finance */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-8);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.brand {
+  font: var(--font-heading-md);
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.logoutButton {
+  padding: var(--space-2) var(--space-4);
+  font: var(--font-body-sm);
+  color: var(--color-neutral-600);
+  background: none;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.logoutButton:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.logoutButton:active {
+  background-color: var(--color-neutral-100);
+}

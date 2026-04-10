@@ -1,0 +1,65 @@
+/* 品牌視覺區樣式 — 登入頁左側 */
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45%;
+  min-height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 60%,
+    var(--color-primary-hover) 100%
+  );
+  padding: var(--space-12);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.logo::after {
+  content: "PF";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--font-heading-lg);
+  color: var(--color-accent);
+  letter-spacing: 2px;
+}
+
+.brandName {
+  font: var(--font-heading-xl);
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.brandNameEn {
+  display: block;
+  font: var(--font-heading-md);
+  color: var(--color-accent-light);
+  margin-top: var(--space-1);
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font: var(--font-body);
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1px;
+}

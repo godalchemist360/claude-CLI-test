@@ -37,10 +37,10 @@ describe("LoginForm", () => {
   it("應呈現 email 與密碼輸入框及登入按鈕", () => {
     render(<LoginForm />);
 
-    expect(screen.getByLabelText("電子郵件")).toBeInTheDocument();
-    expect(screen.getByLabelText("密碼")).toBeInTheDocument();
+    expect(screen.getByLabelText("電子郵件地址")).toBeInTheDocument();
+    expect(screen.getByLabelText("帳戶密碼")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "登入" })
+      screen.getByRole("button", { name: "安全登入" })
     ).toBeInTheDocument();
   });
 
@@ -48,11 +48,11 @@ describe("LoginForm", () => {
     const user = userEvent.setup();
     render(<LoginForm />);
 
-    await user.click(screen.getByRole("button", { name: "登入" }));
+    await user.click(screen.getByRole("button", { name: "安全登入" }));
 
     await waitFor(() => {
-      expect(screen.getByText("請輸入電子郵件")).toBeInTheDocument();
-      expect(screen.getByText("請輸入密碼")).toBeInTheDocument();
+      expect(screen.getByText("請輸入您的電子郵件地址")).toBeInTheDocument();
+      expect(screen.getByText("請輸入您的帳戶密碼")).toBeInTheDocument();
     });
 
     // 驗證失敗時不應呼叫 API
@@ -63,12 +63,12 @@ describe("LoginForm", () => {
     const user = userEvent.setup();
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("電子郵件"), "bad-email");
-    await user.type(screen.getByLabelText("密碼"), "somepassword");
-    await user.click(screen.getByRole("button", { name: "登入" }));
+    await user.type(screen.getByLabelText("電子郵件地址"), "bad-email");
+    await user.type(screen.getByLabelText("帳戶密碼"), "somepassword");
+    await user.click(screen.getByRole("button", { name: "安全登入" }));
 
     await waitFor(() => {
-      expect(screen.getByText("電子郵件格式錯誤")).toBeInTheDocument();
+      expect(screen.getByText("請輸入有效的電子郵件地址")).toBeInTheDocument();
     });
 
     expect(mockFetch).not.toHaveBeenCalled();
@@ -83,13 +83,13 @@ describe("LoginForm", () => {
     const user = userEvent.setup();
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("電子郵件"), "user@example.com");
-    await user.type(screen.getByLabelText("密碼"), "P@ssw0rd123");
-    await user.click(screen.getByRole("button", { name: "登入" }));
+    await user.type(screen.getByLabelText("電子郵件地址"), "user@example.com");
+    await user.type(screen.getByLabelText("帳戶密碼"), "P@ssw0rd123");
+    await user.click(screen.getByRole("button", { name: "安全登入" }));
 
     await waitFor(() => {
       expect(screen.getByRole("button")).toBeDisabled();
-      expect(screen.getByText("登入中...")).toBeInTheDocument();
+      expect(screen.getByText("驗證中，請稍候...")).toBeInTheDocument();
     });
   });
 });

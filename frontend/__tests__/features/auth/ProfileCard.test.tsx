@@ -22,7 +22,7 @@ describe("ProfileCard", () => {
 
     render(<ProfileCard />);
 
-    expect(screen.getByText("載入中...")).toBeInTheDocument();
+    expect(screen.getByText("系統載入中，請稍候...")).toBeInTheDocument();
   });
 
   it("應正確顯示使用者 email", () => {

@@ -6,10 +6,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** 驗證 email 欄位，回傳錯誤訊息或 undefined */
 export function validateEmail(email: string): string | undefined {
   if (!email.trim()) {
-    return "請輸入電子郵件";
+    return "請輸入您的電子郵件地址";
   }
   if (!EMAIL_REGEX.test(email)) {
-    return "電子郵件格式錯誤";
+    return "請輸入有效的電子郵件地址";
   }
   return undefined;
 }
@@ -17,7 +17,7 @@ export function validateEmail(email: string): string | undefined {
 /** 驗證密碼欄位，回傳錯誤訊息或 undefined */
 export function validatePassword(password: string): string | undefined {
   if (!password) {
-    return "請輸入密碼";
+    return "請輸入您的帳戶密碼";
   }
   return undefined;
 }

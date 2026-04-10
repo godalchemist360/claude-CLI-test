@@ -1,0 +1,21 @@
+/* 個人資料頁樣式 */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12) var(--space-8);
+}
+
+.title {
+  font: var(--font-heading-lg);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-8);
+}
