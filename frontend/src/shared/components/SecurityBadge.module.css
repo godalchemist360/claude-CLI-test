@@ -1,0 +1,28 @@
+/* 安全信任標記樣式 */
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+}
+
+.shield {
+  display: inline-block;
+  width: 16px;
+  height: 18px;
+  position: relative;
+  background: var(--color-primary);
+  border-radius: 2px 2px 50% 50%;
+  clip-path: polygon(
+    50% 0%, 100% 10%, 100% 55%,
+    50% 100%, 0% 55%, 0% 10%
+  );
+}
+
+.text {
+  font: var(--font-caption);
+  color: var(--color-neutral-500);
+  letter-spacing: 0.5px;
+}

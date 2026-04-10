@@ -1,0 +1,73 @@
+/* 頁首樣式 — 富盛金融 Prospera Finance */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-8);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.brand {
+  font: var(--font-heading-md);
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.logoutButton:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.logoutButton:hover .logoutIcon {
+  border-color: #ffffff;
+}
+
+.logoutButton:hover .logoutIcon::after {
+  border-color: #ffffff;
+}
+
+.logoutButton:active {
+  background-color: var(--color-primary-dark);
+}
+
+.logoutIcon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 2px;
+  border-right: none;
+  position: relative;
+  transition: border-color var(--transition-base);
+}
+
+.logoutIcon::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--color-primary);
+  border-bottom: 1.5px solid var(--color-primary);
+  transform: translateY(-50%) rotate(-45deg);
+  transition: border-color var(--transition-base);
+}

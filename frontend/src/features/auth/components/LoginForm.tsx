@@ -5,6 +5,8 @@ import type { FormEvent } from "react";
 import { validateLoginForm } from "../validation/loginValidation";
 import { useLogin } from "../hooks/useLogin";
 import type { ValidationResult } from "../types/auth";
+import SecurityBadge from "@/src/shared/components/SecurityBadge";
+import styles from "./LoginForm.module.css";
 
 /** 登入表單元件 */
 export default function LoginForm() {
@@ -28,87 +30,56 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate style={formStyle}>
-      <div style={fieldStyle}>
-        <label htmlFor="email">電子郵件</label>
+    <form onSubmit={onSubmit} noValidate className={styles.form}>
+      <div className={styles.field}>
+        <label htmlFor="email" className={styles.label}>
+          電子郵件地址
+        </label>
         <input
           id="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          style={inputStyle}
+          className={styles.input}
           autoComplete="email"
         />
         {validation.errors.email && (
-          <span style={errorStyle}>{validation.errors.email}</span>
+          <span className={styles.fieldError}>
+            {validation.errors.email}
+          </span>
         )}
       </div>
 
-      <div style={fieldStyle}>
-        <label htmlFor="password">密碼</label>
+      <div className={styles.field}>
+        <label htmlFor="password" className={styles.label}>
+          帳戶密碼
+        </label>
         <input
           id="password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={inputStyle}
+          className={styles.input}
           autoComplete="current-password"
         />
         {validation.errors.password && (
-          <span style={errorStyle}>{validation.errors.password}</span>
+          <span className={styles.fieldError}>
+            {validation.errors.password}
+          </span>
         )}
       </div>
 
-      {error && <div style={apiErrorStyle}>{error}</div>}
+      {error && <div className={styles.apiError}>{error}</div>}
 
-      <button type="submit" disabled={isLoading} style={buttonStyle}>
-        {isLoading ? "登入中..." : "登入"}
+      <button
+        type="submit"
+        disabled={isLoading}
+        className={styles.submitButton}
+      >
+        {isLoading ? "驗證中，請稍候..." : "安全登入"}
       </button>
+
+      <SecurityBadge />
     </form>
   );
 }
-
-const formStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "16px",
-  maxWidth: "400px",
-  margin: "0 auto",
-  padding: "32px",
-};
-
-const fieldStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "4px",
-};
-
-const inputStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  border: "1px solid #ccc",
-  borderRadius: "4px",
-  fontSize: "16px",
-};
-
-const errorStyle: React.CSSProperties = {
-  color: "#dc2626",
-  fontSize: "14px",
-};
-
-const apiErrorStyle: React.CSSProperties = {
-  color: "#dc2626",
-  fontSize: "14px",
-  padding: "8px",
-  backgroundColor: "#fef2f2",
-  borderRadius: "4px",
-};
-
-const buttonStyle: React.CSSProperties = {
-  padding: "10px 16px",
-  backgroundColor: "#2563eb",
-  color: "#fff",
-  border: "none",
-  borderRadius: "4px",
-  fontSize: "16px",
-  cursor: "pointer",
-};

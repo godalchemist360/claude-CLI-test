@@ -12,12 +12,12 @@ describe("loginValidation", () => {
   describe("validateEmail", () => {
     it("空白 email 應回傳錯誤訊息", () => {
       const result = validateEmail("");
-      expect(result).toBe("請輸入電子郵件");
+      expect(result).toBe("請輸入您的電子郵件地址");
     });
 
     it("格式錯誤的 email 應回傳錯誤訊息", () => {
       const result = validateEmail("not-an-email");
-      expect(result).toBe("電子郵件格式錯誤");
+      expect(result).toBe("請輸入有效的電子郵件地址");
     });
 
     it("正確 email 應回傳 undefined", () => {
@@ -29,7 +29,7 @@ describe("loginValidation", () => {
   describe("validatePassword", () => {
     it("空白密碼應回傳錯誤訊息", () => {
       const result = validatePassword("");
-      expect(result).toBe("請輸入密碼");
+      expect(result).toBe("請輸入您的帳戶密碼");
     });
 
     it("有值的密碼應回傳 undefined", () => {

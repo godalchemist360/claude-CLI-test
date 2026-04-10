@@ -5,7 +5,8 @@
       "Bash(node -e \"const j = require\\('jest-resolve'\\); console.log\\(typeof j\\)\")",
       "Bash(npx jest:*)",
       "Bash(node -e \"const { JSDOM } = require\\('jsdom'\\); const dom = new JSDOM\\('<form><input type=\\\\\"email\\\\\" value=\\\\\"bad-email\\\\\"></form>'\\); const input = dom.window.document.querySelector\\('input'\\); console.log\\('valid:', input.checkValidity\\(\\), 'msg:', input.validationMessage\\)\")",
-      "Bash(dotnet test:*)"
+      "Bash(dotnet test:*)",
+      "Bash(powershell -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)"
     ]
   }
 }

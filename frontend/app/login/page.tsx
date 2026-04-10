@@ -4,8 +4,12 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import LoginForm from "@/src/features/auth/components/LoginForm";
 import { useAuth } from "@/src/features/auth/hooks/useAuth";
+import Header from "@/src/shared/components/Header";
+import Footer from "@/src/shared/components/Footer";
+import BrandPanel from "@/src/shared/components/BrandPanel";
+import styles from "./page.module.css";
 
-/** 登入頁面：已登入使用者自動跳轉至 /profile */
+/** 登入頁面：左右分割佈局，已登入使用者自動跳轉至 /profile */
 export default function LoginPage() {
   const router = useRouter();
   const { user, isLoading } = useAuth();
@@ -18,8 +22,8 @@ export default function LoginPage() {
 
   if (isLoading) {
     return (
-      <div style={containerStyle}>
-        <p>載入中...</p>
+      <div className={styles.loading}>
+        <p>系統載入中，請稍候...</p>
       </div>
     );
   }
@@ -27,23 +31,18 @@ export default function LoginPage() {
   if (user) return null;
 
   return (
-    <div style={containerStyle}>
-      <h1 style={titleStyle}>使用者登入</h1>
-      <LoginForm />
+    <div className={styles.page}>
+      <Header variant="minimal" />
+      <main className={styles.main}>
+        <BrandPanel />
+        <section className={styles.formSection}>
+          <div className={styles.formWrapper}>
+            <h2 className={styles.title}>帳戶登入</h2>
+            <LoginForm />
+          </div>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 }
-
-const containerStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "100vh",
-  padding: "20px",
-};
-
-const titleStyle: React.CSSProperties = {
-  fontSize: "24px",
-  marginBottom: "24px",
-};
