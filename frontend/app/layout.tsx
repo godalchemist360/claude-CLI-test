@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_TC, Inter } from "next/font/google";
+import { Noto_Sans_TC, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 
 const notoSansTC = Noto_Sans_TC({
@@ -8,10 +8,10 @@ const notoSansTC = Noto_Sans_TC({
   weight: ["400", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSerif = DM_Serif_Display({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${notoSansTC.variable} ${inter.variable}`}
+      className={`${notoSansTC.variable} ${dmSerif.variable}`}
     >
       <body>{children}</body>
     </html>

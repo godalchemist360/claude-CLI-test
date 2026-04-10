@@ -32,6 +32,7 @@ export default function Header({ variant = "minimal" }: HeaderProps) {
           className={styles.logoutButton}
           onClick={handleLogout}
         >
+          <span className={styles.logoutIcon} aria-hidden="true" />
           登出
         </button>
       )}

@@ -1,9 +1,39 @@
-/* 個人資料頁樣式 */
+/* 個人資料頁樣式 — 品牌延續設計 */
 
 .page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--color-neutral-50) 0%,
+    var(--color-bg) 40%
+  );
+}
+
+.banner {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 60%,
+    var(--color-primary-hover) 100%
+  );
+  padding: var(--space-12) var(--space-8) var(--space-16);
+  text-align: center;
+}
+
+.bannerTitle {
+  font: var(--font-heading-xl);
+  color: #ffffff;
+  margin-bottom: var(--space-2);
+  animation: fadeUp 0.5s ease both;
+}
+
+.bannerSubtitle {
+  font: var(--font-body);
+  color: rgba(255, 255, 255, 0.75);
+  animation: fadeUp 0.5s ease both;
+  animation-delay: 0.1s;
 }
 
 .main {
@@ -11,11 +41,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-12) var(--space-8);
+  padding: 0 var(--space-8) var(--space-12);
+  margin-top: calc(-1 * var(--space-12));
 }
 
-.title {
-  font: var(--font-heading-lg);
-  color: var(--color-neutral-900);
-  margin-bottom: var(--space-8);
+.cardWrapper {
+  width: 100%;
+  max-width: 640px;
+  animation: scaleIn 0.5s ease both;
+  animation-delay: 0.2s;
 }
