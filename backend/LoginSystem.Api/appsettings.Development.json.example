@@ -1,0 +1,16 @@
+{
+  "_comment": "這是範本檔。請複製一份為 appsettings.Development.json 並填入實際值。實際檔案已被 .gitignore 排除。",
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=your-postgres-host.example.com;Port=5432;Database=login_system;Username=your-username;Password=YOUR_PASSWORD_HERE;SSL Mode=Require;Trust Server Certificate=true"
+  },
+  "Jwt": {
+    "_注意": "以下 SecretKey 僅供開發環境使用，生產環境必須替換為安全的隨機金鑰",
+    "SecretKey": "YOUR_JWT_SECRET_AT_LEAST_32_CHARS_LONG"
+  }
+}
